@@ -1,622 +1,433 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>町のIT顧問｜合同会社谷口商店</title>
-<meta name="description" content="大阪・貝塚の「町のIT顧問」。エンジニア歴約20年の技術者が、社外のIT担当として、ITや業務効率化、AI導入のご相談から、現場への定着まで伴走します。">
-<meta property="og:type" content="website">
-<meta property="og:title" content="町のIT顧問｜合同会社谷口商店">
-<meta property="og:description" content="社内にITのことを聞ける人がいない、をなくしたい。ITや業務効率化、AI導入のご相談から、現場への定着まで伴走します。">
-<meta property="og:url" content="https://www.taniguchi-shoten.co.jp/">
-<meta property="og:image" content="https://www.taniguchi-shoten.co.jp/avatar.png">
-<link rel="canonical" href="https://www.taniguchi-shoten.co.jp/">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --navy:#1d4f7c;
-    --navy-deep:#143a5c;
-    --ink:#1e2a33;
-    --muted:#5d6b75;
-    --line:#e3e7ea;
-    --cream:#fbf7ef;
-    --cream-deep:#f4ecdc;
-    --accent:#f2b13c;
-    --line-green:#06c755;
-    --radius:18px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
-    color:var(--ink);
-    background:#fff;
-    line-height:1.9;
-    -webkit-font-smoothing:antialiased;
-    text-size-adjust:100%;
-  }
-  a{color:var(--navy);}
-  .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 16px;}
-
-  /* ===== ヘッダー ===== */
-  header{
-    position:sticky;top:0;z-index:10;
-    background:rgba(255,255,255,.94);
-    backdrop-filter:saturate(1.4) blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .header-inner{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    height:60px;
-  }
-  .brand{
-    display:flex;align-items:center;gap:10px;
-    text-decoration:none;color:var(--ink);
-    font-weight:700;font-size:15px;line-height:1.3;
-  }
-  .brand img{width:36px;height:36px;border-radius:50%;display:block;}
-  .brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);}
-  nav{display:flex;gap:20px;font-size:14px;font-weight:500;}
-  nav a{text-decoration:none;color:var(--ink);}
-  nav a:hover{color:var(--navy);}
-  .nav-cta{
-    background:var(--navy);color:#fff !important;
-    padding:7px 16px;border-radius:999px;
-  }
-  @media(max-width:720px){ nav a:not(.nav-cta){display:none;} }
-
-  /* ===== ヒーロー ===== */
-  .hero{
-    background:linear-gradient(180deg,var(--cream) 0%,#fff 100%);
-    padding:56px 0 64px;
-  }
-  .hero-grid{
-    display:grid;grid-template-columns:1fr;gap:28px;align-items:center;
-  }
-  @media(min-width:760px){ .hero-grid{grid-template-columns:1.25fr .75fr;gap:40px;} }
-  .eyebrow{
-    display:inline-block;
-    font-size:13px;font-weight:700;color:var(--navy);
-    background:#fff;border:1px solid var(--line);
-    padding:4px 14px;border-radius:999px;
-    margin-bottom:14px;
-  }
-  .hero h1{
-    margin:0;
-    font-size:clamp(34px,7vw,54px);
-    font-weight:900;line-height:1.2;
-    color:var(--navy-deep);
-    letter-spacing:.02em;
-  }
-  .hero .catch{
-    margin:26px 0 0;
-    font-size:clamp(19px,3.6vw,24px);
-    font-weight:700;line-height:1.6;
-  }
-  .nb{white-space:nowrap;}
-  .hero .catch mark{
-    background:linear-gradient(transparent 62%,rgba(242,177,60,.45) 62%);
-    color:inherit;padding:0 2px;
-  }
-  .hero .lead{
-    margin:16px 0 0;
-    font-size:15px;color:var(--muted);
-  }
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:15px;font-weight:700;text-decoration:none;
-    padding:13px 26px;border-radius:999px;
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.12);}
-  .btn-line{background:var(--line-green);color:#fff;}
-  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
-  .hero-avatar{
-    justify-self:center;
-    width:min(280px,70vw);aspect-ratio:1;
-    border-radius:50%;
-    background:#fff;
-    border:6px solid #fff;
-    box-shadow:0 0 0 1px var(--line), 0 18px 40px rgba(29,79,124,.14);
-    overflow:hidden;
-  }
-  .hero-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
-  @media(max-width:759px){ .hero-avatar{order:-1;width:168px;} }
-
-  /* ===== セクション共通 ===== */
-  section{padding:72px 0;}
-  section.tint{background:var(--cream);}
-  .sec-label{
-    font-size:12px;font-weight:700;letter-spacing:.18em;
-    color:var(--accent);margin:0 0 6px;
-  }
-  h2{
-    margin:0 0 10px;
-    font-size:clamp(24px,4.4vw,30px);font-weight:900;
-    color:var(--navy-deep);line-height:1.45;
-  }
-  .sec-lead{margin:0 0 32px;color:var(--muted);font-size:15px;}
-
-  /* ===== お知らせ ===== */
-  .news{padding:0 0 8px;}
-  .news-card{
-    display:grid;gap:14px 24px;grid-template-columns:1fr;align-items:center;
-    background:var(--cream);border:1px solid var(--cream-deep);
-    border-radius:var(--radius);padding:22px 22px;
-  }
-  @media(min-width:760px){.news-card{grid-template-columns:1fr auto;padding:24px 28px;}}
-  .news-label{
-    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;
-    color:#fff;background:var(--navy);border-radius:999px;padding:2px 12px;
-  }
-  .news-title{margin:8px 0 4px;font-size:18px;font-weight:900;color:var(--navy-deep);line-height:1.55;}
-  .news-text{margin:0;font-size:14px;color:var(--muted);line-height:1.8;}
-  .news .btn{white-space:nowrap;justify-self:start;}
-
-  /* ===== お悩み ===== */
-  .worries{
-    display:grid;gap:12px;
-    grid-template-columns:1fr;
-    margin:0;padding:0;list-style:none;
-  }
-  @media(min-width:640px){ .worries{grid-template-columns:1fr 1fr;} }
-  .worries li{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:14px 18px 14px 48px;
-    position:relative;
-    font-size:15px;font-weight:500;line-height:1.7;
-  }
-  .worries li::before{
-    content:"";
-    position:absolute;left:18px;top:19px;
-    width:18px;height:18px;border-radius:5px;
-    border:2px solid var(--navy);
-  }
-  .worries li::after{
-    content:"";
-    position:absolute;left:23px;top:21px;
-    width:6px;height:11px;
-    border:solid var(--accent);border-width:0 3px 3px 0;
-    transform:rotate(45deg);
-  }
-  .worries-note{
-    margin:28px 0 0;
-    text-align:center;
-    font-size:17px;font-weight:700;color:var(--navy-deep);
-  }
-
-  /* ===== できること ===== */
-  .services{display:grid;gap:16px;grid-template-columns:1fr;}
-  @media(min-width:720px){ .services{grid-template-columns:1fr 1fr;} }
-  .service{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:24px 24px 22px;
-  }
-  .service .num{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:30px;height:30px;border-radius:50%;
-    background:var(--navy);color:#fff;
-    font-size:13px;font-weight:700;
-    margin-bottom:10px;
-  }
-  .service h3{margin:0 0 6px;font-size:18px;font-weight:900;color:var(--navy-deep);line-height:1.5;}
-  .service h3 small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px;}
-  .service p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.85;}
-  .service.wide{grid-column:1 / -1;}
-
-  /* ===== 大事にしていること ===== */
-  .values{display:grid;gap:20px;grid-template-columns:1fr;}
-  @media(min-width:760px){ .values{grid-template-columns:repeat(3,1fr);} }
-  .value{
-    border-top:3px solid var(--navy);
-    padding-top:16px;
-  }
-  .value h3{margin:0 0 8px;font-size:17px;font-weight:900;color:var(--navy-deep);line-height:1.55;}
-  .value p{margin:0;font-size:14.5px;color:var(--muted);}
-
-  /* ===== 進め方 ===== */
-  .steps{
-    list-style:none;margin:0;padding:0;
-    display:grid;gap:14px;grid-template-columns:1fr;
-    counter-reset:step;
-  }
-  @media(min-width:760px){ .steps{grid-template-columns:repeat(4,1fr);} }
-  .steps li{
-    background:#fff;border:1px solid var(--line);border-radius:14px;
-    padding:18px 18px 16px;
-    counter-increment:step;
-  }
-  .steps li::before{
-    content:"STEP " counter(step);
-    display:block;
-    font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--accent);
-    margin-bottom:4px;
-  }
-  .steps h3{margin:0 0 6px;font-size:16px;font-weight:900;color:var(--navy-deep);}
-  .steps p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.8;}
-
-  /* ===== 料金 ===== */
-  .price-box{
-    background:#fff;border:2px solid var(--navy);border-radius:var(--radius);
-    padding:28px 24px;text-align:center;
-  }
-  .price-box .big{font-size:24px;font-weight:900;color:var(--navy-deep);margin:0 0 8px;}
-  .price-box p{margin:0;color:var(--muted);font-size:15px;}
-
-  /* ===== プロフィール ===== */
-  .profile-head{
-    display:flex;align-items:center;gap:20px;flex-wrap:wrap;
-    margin-bottom:24px;
-  }
-  .profile-head img{
-    width:112px;height:112px;border-radius:50%;
-    border:1px solid var(--line);background:#fff;
-  }
-  .profile-head .who{font-size:13px;color:var(--muted);line-height:1.6;}
-  .profile-head .who strong{display:block;font-size:22px;color:var(--ink);font-weight:900;}
-  .profile-bio{font-size:15px;margin:0 0 32px;}
-  .timeline{list-style:none;margin:0 0 32px;padding:0;border-left:2px solid var(--line);}
-  .timeline li{position:relative;padding:0 0 18px 22px;}
-  .timeline li::before{
-    content:"";position:absolute;left:-7px;top:9px;
-    width:12px;height:12px;border-radius:50%;
-    background:#fff;border:3px solid var(--navy);
-  }
-  .timeline .year{font-size:13px;font-weight:700;color:var(--navy);}
-  .timeline .what{font-size:15px;font-weight:700;line-height:1.6;}
-  .timeline .detail{font-size:14px;color:var(--muted);line-height:1.75;}
-  .sub-h{font-size:16px;font-weight:900;color:var(--navy-deep);margin:0 0 10px;}
-  .talks{margin:0 0 28px;padding-left:1.2em;font-size:14.5px;}
-  .talks li{margin-bottom:4px;}
-  details.tech{
-    background:#fff;border:1px solid var(--line);border-radius:14px;
-    padding:14px 18px;font-size:14px;
-  }
-  details.tech summary{cursor:pointer;font-weight:700;color:var(--navy-deep);}
-  details.tech p{margin:10px 0 0;color:var(--muted);line-height:1.9;}
-
-  /* ===== お問い合わせ ===== */
-  .contact{
-    background:var(--navy-deep);color:#fff;
-    padding:72px 0;
-    text-align:center;
-  }
-  .contact h2{color:#fff;}
-  .contact .sec-lead{color:rgba(255,255,255,.8);}
-  .contact-actions{display:flex;flex-direction:column;align-items:center;gap:14px;}
-  .btn-lg{font-size:17px;padding:16px 36px;}
-  .btn-form{background:#fff;color:var(--navy-deep);}
-  .sns{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap;}
-  .sns a{
-    display:inline-flex;align-items:center;gap:8px;
-    color:#fff;text-decoration:none;font-size:14px;font-weight:500;
-    border:1px solid rgba(255,255,255,.35);
-    padding:8px 18px;border-radius:999px;
-  }
-  .sns a:hover{background:rgba(255,255,255,.1);}
-  .sns svg{width:16px;height:16px;fill:currentColor;}
-
-  footer{
-    background:#0f2c46;color:rgba(255,255,255,.7);
-    font-size:13px;text-align:center;
-    padding:22px 16px;line-height:1.8;
-  }
-  footer strong{color:#fff;font-weight:700;}
-  .foot-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:6px;}
-  .foot-brand img{width:40px;height:40px;border-radius:50%;display:block;}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap header-inner">
-    <a class="brand" href="#top">
-      <img src="logo-mark.png" alt="合同会社谷口商店のロゴ">
-      <span>合同会社谷口商店<small>町のIT顧問</small></span>
-    </a>
-    <nav>
-      <a href="#services">できること</a>
-      <a href="#flow">進め方</a>
-      <a href="#profile">プロフィール</a>
-      <a class="nav-cta" href="#contact">ご相談</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- ===== ヒーロー ===== -->
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">大阪・貝塚から</span>
-        <h1>町のIT顧問</h1>
-        <p class="catch"><mark>「ITのこと、社内に聞ける人がいない」</mark><span class="nb">を、なくしたい。</span></p>
-        <p class="lead">
-          エンジニア歴およそ20年。業務システムの導入から、AI・ブロックチェーンまで手がけてきた技術者が、
-          御社の「社外のIT担当」として、ご相談から導入、現場への定着まで伴走します。
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-line" href="https://line.me/ti/p/ie3DeClpLV" target="_blank" rel="noopener">LINEで相談する</a>
-          <a class="btn btn-ghost" href="#services">できることを見る</a>
-        </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>町のIT顧問｜合同会社谷口商店</title>
+    <meta
+      name="description"
+      content="大阪・貝塚の「町のIT顧問」。手入力の削減、AIの活用、システムの見積もり確認など、エンジニア歴約20年の担当者が、相談から導入後のフォローまでお手伝いします。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="町のIT顧問｜合同会社谷口商店" />
+    <meta
+      property="og:description"
+      content="社内にITのことを聞ける人がいない、をなくしたい。ITや業務効率化、AI導入のご相談から、現場への定着まで伴走します。"
+    />
+    <meta property="og:url" content="https://www.taniguchi-shoten.co.jp/" />
+    <meta property="og:image" content="https://www.taniguchi-shoten.co.jp/avatar.png" />
+    <link rel="canonical" href="https://www.taniguchi-shoten.co.jp/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="avatar.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2.5" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol id="chat" viewBox="0 0 26 26">
+        <path
+          d="M24 12c0 5.6-5 10-11 10-1.5 0-2.9-.2-4.2-.7L3 24l1.4-6.1A9.5 9.5 0 0 1 2 12C2 6.5 7 2 13 2s11 4.5 11 10Z"
+        />
+        <path d="M8.2 12h.1m4.6 0h.1m4.6 0h.1" stroke-width="2.7" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"
+          ><img src="logo-mark.png" alt="" width="46" height="46" />合同会社谷口商店</a
+        >
+        <a class="button top-contact" href="#contact"
+          ><svg aria-hidden="true"><use href="#mail" /></svg>お問い合わせ</a
+        >
+        <button class="menu" type="button" aria-label="メニュー" aria-controls="nav" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <nav id="nav" aria-label="メインメニュー">
+          <a href="#services">相談できること</a>
+          <a href="#flow">進め方と料金</a>
+          <a href="#profile">プロフィール</a>
+        </nav>
       </div>
-      <div class="hero-avatar">
-        <img src="avatar.png" alt="町のIT顧問のイラスト">
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== お知らせ ===== -->
-  <div class="news">
-    <div class="wrap">
-      <div class="news-card">
-        <div>
-          <span class="news-label">お知らせ</span>
-          <p class="news-title">公開講座「貝塚デジタル共創ラボ」の講師を務めます</p>
-          <p class="news-text">
-            貝塚市の「公民連携による地域活性化共創チャレンジ事業」として、AI・DX・デジタルマネーの基礎を学ぶ公開講座を開催します。月1回・全4回、参加費は無料です。第一回は11月7日（土）です。
+    </header>
+    <main>
+      <div class="wrap hero">
+        <h1>
+          <span class="place">大阪・貝塚の</span>
+          <span class="title"
+            >町のIT顧問<svg viewBox="0 0 460 20" preserveAspectRatio="none" aria-hidden="true">
+              <path fill="#ffcc39" d="M3 12Q203 -6 455 5l-3 4 6 2-14 1 3 2Q214 7 6 20l3-4-8 1Z" /></svg
+          ></span>
+        </h1>
+        <img
+          class="town"
+          src="town.webp"
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          alt="海辺の町で、猫を隣にノートパソコンに向かう町のIT顧問"
+        />
+        <div class="intro">
+          <p class="question">ITのこと、誰に聞いたらええんやろ？</p>
+          <p>
+            毎日の手作業を減らす工夫から、AIの活用まで。<br />エンジニア歴約20年。社外のIT担当として、<br />ご相談から導入後まで私がお手伝いします。
           </p>
-        </div>
-        <a class="btn btn-ghost" href="https://kyousou.taniguchi-shoten.co.jp/" target="_blank" rel="noopener">講座の詳細・お申し込み</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== お悩み ===== -->
-  <section>
-    <div class="wrap">
-      <p class="sec-label">WORRIES</p>
-      <h2>こんなこと、ありませんか？</h2>
-      <p class="sec-lead">ひとつでも当てはまれば、お気軽にご相談ください。</p>
-      <ul class="worries">
-        <li>AIを使ってみたいけれど、何から始めればいいのかわからない</li>
-        <li>業者から出てきた見積もりが、この金額で妥当なのか判断できない</li>
-        <li>毎月の手作業や二重入力に、時間を取られている</li>
-        <li>システムを入れたのに、現場で使われていない</li>
-        <li>社内にITに詳しい人がいなくて、相談できる相手がいない</li>
-        <li>キャッシュレスや電子マネー、導入すべきか迷っている</li>
-      </ul>
-      <p class="worries-note">まとまっていなくても大丈夫です。まずはそのまま聞かせてください。</p>
-    </div>
-  </section>
-
-  <!-- ===== できること ===== -->
-  <section class="tint" id="services">
-    <div class="wrap">
-      <p class="sec-label">SERVICES</p>
-      <h2>できること</h2>
-      <p class="sec-lead">ツールを売ることではなく、御社の仕事が楽になることをゴールにしています。</p>
-      <div class="services">
-        <div class="service">
-          <span class="num">1</span>
-          <h3>IT・業務効率化のご相談</h3>
-          <p>手作業、二重入力、紙の書類。まずは今の仕事の流れを一緒に整理して、どこをどう変えれば楽になるかを考えます。</p>
-        </div>
-        <div class="service">
-          <span class="num">2</span>
-          <h3>AI導入の伴走</h3>
-          <p>便利なツールを紹介して終わり、にはしません。現場に入って、実際の業務でAIが使えるようになるところまで一緒に進めます。</p>
-        </div>
-        <div class="service">
-          <span class="num">3</span>
-          <h3>社外CTO・技術顧問<small>月額／スポット</small></h3>
-          <p>社内にIT担当がいない会社の、社外のIT責任者として。月単位の顧問でも、必要なときだけのスポット相談でも対応します。</p>
-        </div>
-        <div class="service">
-          <span class="num">4</span>
-          <h3>デジタル導入のセカンドオピニオン</h3>
-          <p>業者の提案や見積もりが妥当かどうかを、中立の立場で確認します。こちらから何かを売り込むことはありません。</p>
-        </div>
-        <div class="service wide">
-          <span class="num">5</span>
-          <h3>システム構築<small>必要な場合のみ</small></h3>
-          <p>既にあるサービスで解決できるなら、そちらをおすすめします。本当に作る必要があるときだけ、設計から開発、運用まで担当します。</p>
+          <div class="actions">
+            <a class="button primary" href="#contact"
+              ><svg aria-hidden="true"><use href="#chat" /></svg>相談してみる<svg
+                class="arrow"
+                aria-hidden="true"
+              >
+                <use href="#arrow" /></svg
+            ></a>
+            <a class="more" href="#services"
+              >相談例を見る<svg class="down" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+      <aside class="wrap" aria-label="お知らせ">
+        <a class="news" href="https://kyousou.taniguchi-shoten.co.jp/" target="_blank" rel="noopener">
+          <strong
+            ><svg viewBox="0 0 32 32" aria-hidden="true">
+              <g transform="rotate(-16 16 16)">
+                <path d="M7 18v10h5V18" fill="white" />
+                <path d="M4 10h10l10-6v21l-10-6H4Z" fill="#ffd14e" />
+                <path d="M13 10v9M28 14h3m-4-5 2-2m-2 12 2 2" />
+              </g></svg
+            >お知らせ</strong
+          >
+          <time datetime="2027-01-09">2027年1月9日（土）開催</time>
+          <span>貝塚デジタル共創ラボ 第3回<wbr /><em>「個人情報の守り方」</em><b>参加無料</b></span>
+          <svg class="external" aria-hidden="true"><use href="#arrow" /></svg>
+        </a>
+      </aside>
 
-  <!-- ===== 大事にしていること ===== -->
-  <section>
-    <div class="wrap">
-      <p class="sec-label">VALUES</p>
-      <h2>大事にしていること</h2>
-      <p class="sec-lead">これまでの経験から、次の3つを大切にしています。</p>
-      <div class="values">
-        <div class="value">
-          <h3>仕事を理解してから、仕組みにする</h3>
-          <p>エンジニアとしての最初の数年は、人事・給与システムの導入に携わりました。現場の業務の流れを聞き取り、整理するところから始めて、導入まで担当してきました。</p>
+      <section class="services" id="services">
+        <div class="wrap">
+          <h2><small>Services</small>こんなこと、相談できます</h2>
+          <div class="examples">
+            <article>
+              <svg class="drawing" viewBox="0 0 120 90" aria-hidden="true">
+                <rect x="6" y="14" width="56" height="64" rx="5" fill="#fff" />
+                <path d="M17 27h21M17 38h33M17 49h33M17 60h20" />
+                <rect x="47" y="27" width="67" height="54" rx="5" fill="#a8daf6" />
+                <path d="M47 42h67M68 42v39M47 55h67M47 68h67M93 42v39" />
+                <path d="M35 16C52 3 73 4 83 17l-1-10m1 10-12 1" stroke-width="4" />
+                <path stroke="#efa800" stroke-width="4" d="m98 15 6-8m-1 14 11-3" />
+              </svg>
+              <h3>同じ数字を何度も<br />入力するのが大変</h3>
+              <p>
+                注文書の数字を、売上表にも請求書にも手入力。どこで転記が発生するかを一緒に確かめ、今のExcelや会計ソフトを生かして入力を一度で済ませる方法を探します。
+              </p>
+            </article>
+            <article>
+              <svg class="drawing" viewBox="0 0 120 90" aria-hidden="true">
+                <path d="M50 27V16" />
+                <circle cx="50" cy="11" r="5" fill="#ffcc39" />
+                <rect x="8" y="42" width="84" height="21" rx="5" fill="#a8daf6" />
+                <rect x="16" y="27" width="68" height="51" rx="15" fill="white" />
+                <path d="M36 47v7m27-7v7" stroke-width="6" />
+                <path d="M42 63q8 7 16 0" />
+                <path fill="#ffcc39" d="M93 5Q91 22 77 23q14 2 16 18 2-16 17-18Q95 22 93 5Z" />
+                <path d="M105 46v14m-7-7h14" />
+              </svg>
+              <h3>うちの仕事でも<br />AIを使ってみたい</h3>
+              <p>
+                議事録の要約や、問い合わせへの返信の下書きなど、時間のかかる仕事を一つ選んで試します。AIに渡せる情報や、人が確認する箇所も一緒に決めます。
+              </p>
+            </article>
+            <article>
+              <svg class="drawing" viewBox="0 0 120 90" aria-hidden="true">
+                <rect x="17" y="8" width="57" height="72" rx="5" fill="white" />
+                <path d="M28 21h34M28 32h27M28 44h18M28 55h15M28 66h20" />
+                <path d="m89 61 20 18q5 4 8-3L96 54" fill="#ffcc39" />
+                <circle cx="76" cy="43" r="23" fill="#a8daf6" />
+                <path d="m65 41 9 9 14-16" stroke-width="4" />
+                <path stroke="#efa800" stroke-width="4" d="m98 17 6-9m1 16 10-4" />
+              </svg>
+              <h3>この見積もり、<br />そのまま進めて大丈夫？</h3>
+              <p>
+                システム会社からの提案を中立の立場で読み解きます。必要な機能、毎月の費用、契約前に聞いておきたいことを整理してお伝えします。
+              </p>
+            </article>
+          </div>
+          <div class="extra">
+            <details>
+              <summary>社外のIT担当として、継続的に相談したい</summary>
+              <p>
+                社外CTO・技術顧問として、業者との打ち合わせや、導入したシステムが現場で使われないといったお悩みにも対応します。月額の顧問契約も、必要なときだけのご相談も可能です。
+              </p>
+            </details>
+            <details>
+              <summary>自社の仕事に合うシステムを作りたい</summary>
+              <p>
+                まずは今あるソフトや市販のサービスで解決できるかを調べます。独自の仕組みが必要な場合は、設計から開発、運用までお引き受けします。
+              </p>
+            </details>
+          </div>
         </div>
-        <div class="value">
-          <h3>新しい技術を、現場で使える形に</h3>
-          <p>2016年からは、前例の少ないブロックチェーンや暗号資産の分野で、技術を調べ、設計し、実際にサービスとして動かすところまでを担当してきました。</p>
+      </section>
+
+      <section id="flow" class="wrap split">
+        <h2><small>Process</small>進め方と料金</h2>
+        <div>
+          <ol>
+            <li>
+              <h3>まずはひと言、ご相談ください</h3>
+              <p>
+                LINEかフォームで、今困っていることをお送りください。具体的な依頼内容が決まっていなくても大丈夫です。
+              </p>
+            </li>
+            <li>
+              <h3>進め方と費用をご提案します</h3>
+              <p>
+                普段のお仕事の流れを伺い、どこから手をつけるかを一緒に決めます。内容と費用にご納得いただいてからスタートします。
+              </p>
+            </li>
+            <li>
+              <h3>現場で使いながら、調整します</h3>
+              <p>
+                実際に使う方の声を聞きながら、操作方法や仕事の手順を見直し、日々の業務に定着するまでフォローします。
+              </p>
+            </li>
+          </ol>
+          <div class="price">
+            <h3>料金はご相談ください</h3>
+            <p>単発のご相談、月額の顧問契約、プロジェクト単位など、内容や規模に合わせてお見積もりします。</p>
+          </div>
         </div>
-        <div class="value">
-          <h3>わかる言葉で説明する</h3>
-          <p>大阪産業創造館での講座の講師や、技術カンファレンスでの登壇を重ねてきました。専門用語を使わずにお話しすることを心がけています。</p>
+      </section>
+
+      <section id="profile">
+        <div class="wrap split">
+          <div>
+            <h2><small>Profile</small>プロフィール</h2>
+            <img class="avatar" src="avatar.png" alt="" width="178" height="178" />
+          </div>
+          <div>
+            <p class="role">合同会社谷口商店　代表社員</p>
+            <h3 class="name">谷口 英 <span>たにぐち あきら</span></h3>
+            <p>
+              大学を卒業後、エンジニアとして約20年。人事・給与システムの導入では、お客様の職場で、どんな手順で誰が仕事をしているのかを聞くところから始めました。今も大切にしている仕事の進め方です。
+            </p>
+            <p>
+              ウェブサービスの開発を経て、2016年からはブロックチェーンやデジタルマネーの開発に携わってきました。2024年に合同会社谷口商店を設立。企業の開発チームを技術面で支えながら、地元の公開講座「貝塚デジタル共創ラボ」で講師も務めています。
+            </p>
+            <details>
+              <summary>経歴</summary>
+              <ul class="timeline">
+                <li>
+                  <div class="year">2006年〜</div>
+                  <div class="what">システム開発会社</div>
+                  <div class="detail">
+                    医療系パッケージソフトの機能開発、社内ネットワークやシステム基盤の構築
+                  </div>
+                </li>
+                <li>
+                  <div class="year">2008年〜</div>
+                  <div class="what">業務システム会社</div>
+                  <div class="detail">
+                    人事・給与システムの業務分析、設計、開発、お客様先への導入。業務の自動化や業務フローの改善
+                  </div>
+                </li>
+                <li>
+                  <div class="year">2014年〜</div>
+                  <div class="what">レコメンドサービス企業</div>
+                  <div class="detail">
+                    プロジェクトリーダー・マネージャーとして、レコメンドエンジンやデータ分析の仕組みを開発
+                  </div>
+                </li>
+                <li>
+                  <div class="year">2016年〜</div>
+                  <div class="what">暗号資産取引所</div>
+                  <div class="detail">
+                    取引サービスの開発と運用。法改正への対応、契約・文書の管理なども担当
+                  </div>
+                </li>
+                <li>
+                  <div class="year">2018年〜</div>
+                  <div class="what">会社員と並行して、フリーランスとしての活動を開始</div>
+                  <div class="detail">
+                    本業を続けながら、ブロックチェーン関連の開発や技術的なご相談を個人でも請け負うように
+                  </div>
+                </li>
+                <li>
+                  <div class="year">2019年〜</div>
+                  <div class="what">DeFi（ブロックチェーン上の金融サービス）の開発</div>
+                  <div class="detail">
+                    銀行などを介さずに、ブロックチェーン上でお金のやり取りができるサービスの、サーバー側の設計・開発
+                  </div>
+                </li>
+                <li>
+                  <div class="year">2022年〜</div>
+                  <div class="what">GameFi（ブロックチェーンを使ったゲーム）の開発</div>
+                  <div class="detail">
+                    ゲームの中のアイテムやお金を、デジタル資産として扱えるようにする仕組みの開発。複数のブロックチェーンへの対応やウォレットなど
+                  </div>
+                </li>
+                <li>
+                  <div class="year">2024年〜</div>
+                  <div class="what">合同会社谷口商店を設立</div>
+                  <div class="detail">
+                    会社として、さまざまな企業のプロジェクトに技術リードとして参画。複数のブロックチェーンをまたいで動く仕組みや、プライバシーを守る技術を使ったサービスなどを、設計からリリースまで担当
+                  </div>
+                </li>
+                <li>
+                  <div class="year">現在</div>
+                  <div class="what">町のIT顧問として</div>
+                  <div class="detail">
+                    これまでの経験を活かして、地域の会社のITと業務改善をお手伝いしています
+                  </div>
+                </li>
+              </ul>
+            </details>
+            <details>
+              <summary>講師・登壇など</summary>
+              <ul class="talks">
+                <li>大阪産業創造館 講座講師（ブロックチェーン開発）</li>
+                <li>
+                  PyCon JP 登壇（<a
+                    href="https://www.youtube.com/watch?v=p4EElYZwZw4"
+                    target="_blank"
+                    rel="noopener"
+                    >2015</a
+                  >・2016・<a
+                    href="https://www.youtube.com/watch?v=fg57wEACR0k&amp;t=7s"
+                    target="_blank"
+                    rel="noopener"
+                    >2017</a
+                  >）
+                </li>
+                <li>
+                  <a href="https://osaka.pycon.jp/" target="_blank" rel="noopener">PyCon mini Osaka</a> 座長
+                </li>
+                <li>
+                  <a
+                    href="https://x.com/horobi_gengar/status/1647518685853257728?s=20"
+                    target="_blank"
+                    rel="noopener"
+                    >ETHGlobal Tokyo ハッカソン ファイナリスト</a
+                  >
+                </li>
+                <li>
+                  <a href="https://kansai-tcc.dle.or.jp/" target="_blank" rel="noopener"
+                    >関西テッククリエイターチャレンジ</a
+                  >
+                  PM（2024・2025・2026）
+                </li>
+                <li>
+                  <a href="https://kyousou.taniguchi-shoten.co.jp/" target="_blank" rel="noopener"
+                    >貝塚デジタル共創ラボ</a
+                  >
+                  講師（貝塚市 共創チャレンジ事業、2026〜2027）
+                </li>
+              </ul>
+            </details>
+            <details class="tech">
+              <summary>技術的な経歴（エンジニアの方向け）</summary>
+              <p>
+                Forward Deployed Engineering（FDE）／ソリューションアーキテクチャ／技術リード<br />
+                Solidity／Rust／TypeScript／Python／Java／SQL<br />
+                AWS／Azure／Docker／CI/CD<br />
+                Ethereum・L2／Solana／ICP／クロスチェーン／DeFi／ゼロ知識証明（ZKP）<br />
+                業務システム（人事・給与、BPM）、レコメンドエンジン、データ分析
+              </p>
+            </details>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- ===== 進め方 ===== -->
-  <section class="tint" id="flow">
-    <div class="wrap">
-      <p class="sec-label">FLOW</p>
-      <h2>進め方</h2>
-      <p class="sec-lead">いきなり契約をお願いすることはありません。</p>
-      <ol class="steps">
-        <li>
-          <h3>ご相談</h3>
-          <p>LINEかお問い合わせフォームで、困っていることをそのまま送ってください。</p>
-        </li>
-        <li>
-          <h3>お話を伺う</h3>
-          <p>今の業務やお困りごとを伺い、何から手をつけるのがよいかを整理します。</p>
-        </li>
-        <li>
-          <h3>ご提案</h3>
-          <p>進め方と費用をご提案します。ご納得いただいてから始めます。</p>
-        </li>
-        <li>
-          <h3>伴走</h3>
-          <p>導入して終わりではなく、現場で使われ、定着するところまで一緒に進めます。</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ===== 料金 ===== -->
-  <section>
-    <div class="wrap">
-      <p class="sec-label">PRICE</p>
-      <h2>料金</h2>
-      <div class="price-box">
-        <p class="big">ご相談ください</p>
-        <p>月額の顧問、スポットのご相談、プロジェクト単位など、<br>内容や規模に合わせてご提案します。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== プロフィール ===== -->
-  <section class="tint" id="profile">
-    <div class="wrap">
-      <p class="sec-label">PROFILE</p>
-      <h2>プロフィール</h2>
-
-      <div class="profile-head">
-        <img src="avatar.png" alt="谷口英のイラスト">
-        <div class="who">
-          合同会社谷口商店 代表社員／町のIT顧問
-          <strong>谷口 英</strong>
-          たにぐち あきら
+      <section id="contact">
+        <div class="wrap">
+          <h2><small>Contact</small>まずは、気軽にご相談ください</h2>
+          <p>ちょっとしたお困りごとでも大丈夫です。<br />通常、3営業日以内にお返事します。</p>
+          <div class="actions">
+            <a class="button primary" href="https://line.me/ti/p/ie3DeClpLV" target="_blank" rel="noopener"
+              ><svg aria-hidden="true"><use href="#chat" /></svg>LINEで相談する<svg
+                class="external"
+                aria-hidden="true"
+              >
+                <use href="#arrow" /></svg
+            ></a>
+            <a class="button form" href="https://forms.gle/veBwvJY7bR7t5CSt7" target="_blank" rel="noopener"
+              ><svg aria-hidden="true"><use href="#mail" /></svg>お問い合わせフォーム<svg
+                class="external"
+                aria-hidden="true"
+              >
+                <use href="#arrow" /></svg
+            ></a>
+          </div>
         </div>
-      </div>
+      </section>
+    </main>
 
-      <p class="profile-bio">
-        大学を卒業後、エンジニアとしておよそ20年。業務システムの導入、ウェブサービスの開発、
-        プロジェクトの取りまとめを経て、2016年からはブロックチェーン・暗号資産の分野を専門にしてきました。
-        2024年に合同会社谷口商店を設立し、さまざまな企業のプロジェクトに技術リードとして携わっています。
-        新しい技術を調べ、形にし、現場で動かすところまでが得意です。
-        これまでの経験を、地域の会社の身近な相談相手として役立てたいと考えています。
-      </p>
-
-      <h3 class="sub-h">経歴</h3>
-      <ul class="timeline">
-        <li>
-          <div class="year">2006年〜</div>
-          <div class="what">システム開発会社</div>
-          <div class="detail">医療系パッケージソフトの機能開発、社内ネットワークやシステム基盤の構築</div>
-        </li>
-        <li>
-          <div class="year">2008年〜</div>
-          <div class="what">業務システム会社</div>
-          <div class="detail">人事・給与システムの業務分析、設計、開発、お客様先への導入。業務の自動化や業務フローの改善</div>
-        </li>
-        <li>
-          <div class="year">2014年〜</div>
-          <div class="what">レコメンドサービス企業</div>
-          <div class="detail">プロジェクトリーダー・マネージャーとして、レコメンドエンジンやデータ分析の仕組みを開発</div>
-        </li>
-        <li>
-          <div class="year">2016年〜</div>
-          <div class="what">暗号資産取引所</div>
-          <div class="detail">取引サービスの開発と運用。法改正への対応、契約・文書の管理なども担当</div>
-        </li>
-        <li>
-          <div class="year">2018年〜</div>
-          <div class="what">会社員と並行して、フリーランスとしての活動を開始</div>
-          <div class="detail">本業を続けながら、ブロックチェーン関連の開発や技術的なご相談を個人でも請け負うように</div>
-        </li>
-        <li>
-          <div class="year">2019年〜</div>
-          <div class="what">DeFi（ブロックチェーン上の金融サービス）の開発</div>
-          <div class="detail">銀行などを介さずに、ブロックチェーン上でお金のやり取りができるサービスの、サーバー側の設計・開発</div>
-        </li>
-        <li>
-          <div class="year">2022年〜</div>
-          <div class="what">GameFi（ブロックチェーンを使ったゲーム）の開発</div>
-          <div class="detail">ゲームの中のアイテムやお金を、デジタル資産として扱えるようにする仕組みの開発。複数のブロックチェーンへの対応やウォレットなど</div>
-        </li>
-        <li>
-          <div class="year">2024年〜</div>
-          <div class="what">合同会社谷口商店を設立</div>
-          <div class="detail">会社として、さまざまな企業のプロジェクトに技術リードとして参画。複数のブロックチェーンをまたいで動く仕組みや、プライバシーを守る技術を使ったサービスなどを、設計からリリースまで担当</div>
-        </li>
-        <li>
-          <div class="year">現在</div>
-          <div class="what">町のIT顧問として</div>
-          <div class="detail">これまでの経験を活かして、地域の会社のITと業務改善をお手伝いしています</div>
-        </li>
-      </ul>
-
-      <h3 class="sub-h">講師・登壇など</h3>
-      <ul class="talks">
-        <li>大阪産業創造館 講座講師（ブロックチェーン開発）</li>
-        <li>PyCon JP 登壇（<a href="https://www.youtube.com/watch?v=p4EElYZwZw4" target="_blank" rel="noopener">2015</a>・2016・<a href="https://www.youtube.com/watch?v=fg57wEACR0k&amp;t=7s" target="_blank" rel="noopener">2017</a>）</li>
-        <li><a href="https://osaka.pycon.jp/" target="_blank" rel="noopener">PyCon mini Osaka</a> 座長</li>
-        <li><a href="https://x.com/horobi_gengar/status/1647518685853257728?s=20" target="_blank" rel="noopener">ETHGlobal Tokyo ハッカソン ファイナリスト</a></li>
-        <li><a href="https://kansai-tcc.dle.or.jp/" target="_blank" rel="noopener">関西テッククリエイターチャレンジ</a> PM（2024・2025・2026）</li>
-        <li><a href="https://kyousou.taniguchi-shoten.co.jp/" target="_blank" rel="noopener">貝塚デジタル共創ラボ</a> 講師（貝塚市 共創チャレンジ事業、2026〜2027）</li>
-      </ul>
-
-      <details class="tech">
-        <summary>技術的な経歴（エンジニアの方向け）</summary>
-        <p>
-          Forward Deployed Engineering（FDE）／ソリューションアーキテクチャ／技術リード<br>
-          Solidity／Rust／TypeScript／Python／Java／SQL<br>
-          AWS／Azure／Docker／CI/CD<br>
-          Ethereum・L2／Solana／ICP／クロスチェーン／DeFi／ゼロ知識証明（ZKP）<br>
-          業務システム（人事・給与、BPM）、レコメンドエンジン、データ分析
-        </p>
-      </details>
-    </div>
-  </section>
-
-  <!-- ===== お問い合わせ ===== -->
-  <div class="contact" id="contact">
-    <div class="wrap">
-      <p class="sec-label">CONTACT</p>
-      <h2>まずは、お気軽にご相談ください</h2>
-      <p class="sec-lead">困っていることを、そのまま送っていただければ大丈夫です。</p>
-      <div class="contact-actions">
-        <a class="btn btn-line btn-lg" href="https://line.me/ti/p/ie3DeClpLV" target="_blank" rel="noopener">LINEで相談する</a>
-        <a class="btn btn-form btn-lg" href="https://forms.gle/veBwvJY7bR7t5CSt7" target="_blank" rel="noopener">お問い合わせフォーム</a>
+    <footer class="wrap">
+      <div>
+        <a href="#top" class="brand"
+          ><img src="logo-mark.png" alt="" width="40" height="40" />合同会社谷口商店</a
+        >
+        <span>大阪府貝塚市</span>
       </div>
       <div class="sns">
         <a href="https://x.com/tani_shoten" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+            />
+          </svg>
           X
         </a>
         <a href="https://www.linkedin.com/in/akirataniguchi1" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+            />
+          </svg>
           LinkedIn
         </a>
         <a href="https://github.com/Akira-Taniguchi" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3z"
+            />
+          </svg>
           GitHub
         </a>
       </div>
-    </div>
-  </div>
-
-</main>
-
-<footer>
-  <div class="foot-brand"><img src="logo-mark.png" alt=""><span><strong>合同会社谷口商店</strong>　大阪府貝塚市</span></div><br>
-  © 合同会社谷口商店
-</footer>
-
-</body>
+      <small>© 合同会社谷口商店</small>
+    </footer>
+    <script>
+      const menu = document.querySelector(".menu");
+      const nav = document.querySelector("#nav");
+      const closeMenu = () => {
+        menu.setAttribute("aria-expanded", "false");
+        nav.classList.remove("open");
+      };
+      menu.addEventListener("click", () => {
+        menu.setAttribute("aria-expanded", String(nav.classList.toggle("open")));
+      });
+      document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target)) closeMenu();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && nav.classList.contains("open")) {
+          closeMenu();
+          menu.focus();
+        }
+      });
+      document.addEventListener("focusin", (e) => {
+        if (!nav.contains(e.target) && e.target !== menu) closeMenu();
+      });
+    </script>
+  </body>
 </html>
